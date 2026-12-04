@@ -1,0 +1,2 @@
+allow { appdomain bootanim mediaserver mediaswcodec surfaceflinger } ion_device:chr_file r_file_perms;
+allow system_server ion_device:chr_file { r_file_perms ioctl };

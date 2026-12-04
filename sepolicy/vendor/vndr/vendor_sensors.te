@@ -1,3 +1,4 @@
 allow vendor_sensors vendor_persist_file:dir search;
 allow vendor_sensors sns_file:dir rw_dir_perms;
 create_dir_file(vendor_sensors, sns_file)
+allow vendor_sensors ion_device:chr_file { r_file_perms ioctl };
