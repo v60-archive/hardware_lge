@@ -7,6 +7,7 @@ allow rild persist_lg_data_file:dir search;
 allow rild persist_lg_data_file:sock_file write;
 
 get_prop(rild, boot_status_prop)
+get_prop(rild, lge_ims_data_prop)
 get_prop(rild, vendor_lge_misc_prop)
 
 allow rild vendor_diag_device:chr_file rw_file_perms;
