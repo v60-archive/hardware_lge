@@ -5,6 +5,7 @@ genfscon sysfs /devices/platform/soc/880000.i2c/i2c-1/1-0061/power_supply/wirele
 # Camera
 genfscon sysfs /devices/virtual/input/input1/flicker_sw_power_state u:object_r:sysfs_camera_sensors:s0
 genfscon sysfs /devices/virtual/input/input2                        u:object_r:sysfs_camera_sensors:s0
+genfscon sysfs /devices/virtual/camera/ois_hall u:object_r:sysfs_camera_sensors:s0
 
 # Charger
 genfscon sysfs /devices/platform/soc/884000.i2c/i2c-3/3-0010/884000.i2c:qcom,smb1390@10:qcom,charge_pump u:object_r:sysfs_charger:s0
@@ -40,6 +41,8 @@ genfscon sysfs /devices/virtual/input/lge_touch u:object_r:sysfs_lge_touch:s0
 
 # UFS
 genfscon sysfs /devices/platform/soc/1d84000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/sda21/partition u:object_r:sysfs_devices_block:s0
+genfscon sysfs /devices/platform/soc/1d84000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/sda22/partition u:object_r:sysfs_devices_block:s0
+genfscon sysfs /devices/platform/soc/1d84000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/mq              u:object_r:sysfs_devices_block:s0
 genfscon sysfs /devices/platform/soc/1d84000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/queue/zoned     u:object_r:sysfs_devices_block:s0
 
 # Veneer

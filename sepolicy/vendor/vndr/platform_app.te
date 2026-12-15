@@ -1,0 +1,2 @@
+# LG Camera reads gpu_available_frequencies
+allow platform_app_all vendor_sysfs_kgsl:file r_file_perms;

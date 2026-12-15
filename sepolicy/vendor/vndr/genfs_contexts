@@ -113,6 +113,13 @@ genfscon sysfs /devices/platform/soc/1c10000.qcom,pcie/pci0002:00/0002:00:00.0/0
 # was /devices/platform/soc/1c10000.qcom,pcie/pci0002:00/0002:00:00.0/0002:01:00.0/0306_02.01.00_QMI1
 genfscon sysfs /devices/platform/soc/1c10000.qcom,pcie/pci0002:00/0002:00:00.0/0002:01:00.0/mhi_0306_02.01.00/mhi_0306_02.01.00_QMI1 u:object_r:vendor_sysfs_mhi:s0
 
+# Wakeup sources and backlight with no 4.19 rule
+genfscon sysfs /devices/platform/soc/1c00000.qcom,pcie/pci0000:00/0000:00:00.0/0000:01:00.0/mhi_1101_00.01.00/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/1c10000.qcom,pcie/pci0002:00/0002:00:00.0/0002:01:00.0/mhi_0306_02.01.00/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a94000.i2c/i2c-2/2-0028/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,pm8150_rtc/rtc/rtc0/alarmtimer.0.auto/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/0-05/c440000.qcom,spmi:qcom,pm8150l@5:qcom,wled@d800/backlight/backlight u:object_r:vendor_sysfs_graphics:s0
+
 # ---------------------------------------------------------------------------
 # TODO before enforcing (no 1:1 path on 5.15; decide per item). Not rules yet.
 # ---------------------------------------------------------------------------
@@ -146,7 +153,6 @@ genfscon sysfs /devices/platform/soc/1c10000.qcom,pcie/pci0002:00/0002:00:00.0/0
 #   /devices/virtual/panel/panel-0/brightness  (ours is /devices/virtual/panel/brightness, already labelled)
 #
 # Other img146 denials, not labels:
-#   vendor_qti_init_shell setattr sysfs "uevent" (3), vendor_init write debugfs "debug_suspend",
 #   vendor_init create "ipa", system_server setsched on ksu (KSU domain), kernel read of
 #   libQSEEComAPI.so / keymaster (our uldump debug, goes with the §11 strip).
 #

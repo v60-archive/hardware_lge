@@ -1,2 +1,6 @@
 get_prop(vendor_mdm_helper, vendor_mdm_helper_prop)
 set_prop(vendor_mdm_helper, vendor_mdm_helper_prop)
+
+# Modem crash handling
+set_prop(vendor_mdm_helper, vendor_ssr_prop)
+allow vendor_mdm_helper vendor_toolbox_exec:file rx_file_perms;
